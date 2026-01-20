@@ -1,0 +1,5 @@
+base_view: ecomm__events
+label: Web Event Tracking
+group_label: Marketing
+
+joins: {}

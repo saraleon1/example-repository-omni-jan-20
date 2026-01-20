@@ -1,0 +1,6 @@
+base_view: ecomm__users
+label: User Acquisition
+group_label: Marketing
+description: All registered users
+
+joins: {}

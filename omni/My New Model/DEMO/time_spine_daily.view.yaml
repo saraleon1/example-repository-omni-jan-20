@@ -1,0 +1,17 @@
+# Reference this view as demo__time_spine_daily
+#This description was pulled from dbt.
+description: A time spine with one row per day, ranging from 5 years in the past
+  to 30 days into the future.
+
+schema: DEMO
+table_name: TIME_SPINE_DAILY
+
+dimensions:
+  date_day:
+    sql: '"DATE_DAY"'
+    #This description was pulled from dbt.
+    description: The base date column for daily granularity
+
+measures:
+  count:
+    aggregate_type: count

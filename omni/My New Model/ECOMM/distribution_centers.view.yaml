@@ -1,0 +1,33 @@
+# Reference this view as ecomm__distribution_centers
+#This description was pulled from dbt.
+description: Dimension table containing information about distribution centers
+
+schema: ECOMM
+table_name: DISTRIBUTION_CENTERS
+
+dimensions:
+  id:
+    sql: '"ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Unique identifier for each distribution center
+    primary_key: true
+
+  name:
+    sql: '"NAME"'
+    #This description was pulled from dbt.
+    description: Name of the distribution center
+
+  latitude:
+    sql: '"LATITUDE"'
+    #This description was pulled from dbt.
+    description: Geographical latitude of the distribution center location
+
+  longitude:
+    sql: '"LONGITUDE"'
+    #This description was pulled from dbt.
+    description: Geographical longitude of the distribution center location
+
+measures:
+  count:
+    aggregate_type: count

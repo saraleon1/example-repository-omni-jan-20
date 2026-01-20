@@ -1,0 +1,66 @@
+# Reference this view as ecomm__int_ecomm__order_items
+#This description was pulled from dbt.
+description: Intermediate table containing detailed order item information
+
+schema: ECOMM
+table_name: INT_ECOMM__ORDER_ITEMS
+
+dimensions:
+  id:
+    sql: '"ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Unique identifier for each order item
+    primary_key: true
+
+  order_id:
+    sql: '"ORDER_ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Identifier for the order
+
+  user_id:
+    sql: '"USER_ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Identifier of the user who placed the order
+
+  inventory_item_id:
+    sql: '"INVENTORY_ITEM_ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Identifier of the inventory item in the order
+
+  sale_price:
+    sql: '"SALE_PRICE"'
+    #This description was pulled from dbt.
+    description: Price at which the item was sold
+
+  status:
+    sql: '"STATUS"'
+    #This description was pulled from dbt.
+    description: Current status of the order item
+
+  created_at:
+    sql: '"CREATED_AT"'
+    #This description was pulled from dbt.
+    description: Timestamp when the order item was created
+
+  returned_at:
+    sql: '"RETURNED_AT"'
+    #This description was pulled from dbt.
+    description: Timestamp when the order item was returned (if applicable)
+
+  shipped_at:
+    sql: '"SHIPPED_AT"'
+    #This description was pulled from dbt.
+    description: Timestamp when the order item was shipped
+
+  delivered_at:
+    sql: '"DELIVERED_AT"'
+    #This description was pulled from dbt.
+    description: Timestamp when the order item was delivered
+
+measures:
+  count:
+    aggregate_type: count

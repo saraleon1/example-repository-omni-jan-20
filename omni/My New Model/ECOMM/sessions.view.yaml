@@ -1,0 +1,99 @@
+# Reference this view as ecomm__sessions
+#This description was pulled from dbt.
+description: Materialized table containing information about user sessions
+
+schema: ECOMM
+table_name: SESSIONS
+
+dimensions:
+  session_id:
+    sql: '"SESSION_ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Unique identifier for each session
+    primary_key: true
+
+  user_id:
+    sql: '"USER_ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Identifier of the user associated with the session
+
+  session_start:
+    sql: '"SESSION_START"'
+    #This description was pulled from dbt.
+    description: Timestamp when the session started
+
+  session_end:
+    sql: '"SESSION_END"'
+    #This description was pulled from dbt.
+    description: Timestamp when the session ended
+
+  events_in_sessions:
+    sql: '"EVENTS_IN_SESSIONS"'
+    #This description was pulled from dbt.
+    description: Number of events in the session
+
+  duration:
+    sql: '"DURATION"'
+    #This description was pulled from dbt.
+    description: Duration of the session in seconds
+
+  months_since_created:
+    sql: '"MONTHS_SINCE_CREATED"'
+    #This description was pulled from dbt.
+    description: Number of months since the user account was created
+
+  duration_minutes:
+    sql: '"DURATION_MINUTES"'
+    #This description was pulled from dbt.
+    description: Duration of the session in minutes
+
+  add_to_cart_events:
+    sql: '"ADD_TO_CART_EVENTS"'
+    #This description was pulled from dbt.
+    description: Number of add-to-cart events in the session
+
+  viewed_product_events:
+    sql: '"VIEWED_PRODUCT_EVENTS"'
+    #This description was pulled from dbt.
+    description: Number of product view events in the session
+
+  purchase_events:
+    sql: '"PURCHASE_EVENTS"'
+    #This description was pulled from dbt.
+    description: Number of purchase events in the session
+
+  login_events:
+    sql: '"LOGIN_EVENTS"'
+    #This description was pulled from dbt.
+    description: Number of login events in the session
+
+  is_abandoned_cart:
+    sql: '"IS_ABANDONED_CART"'
+    #This description was pulled from dbt.
+    description: Boolean indicating if the cart was abandoned
+
+  had_login_event:
+    sql: '"HAD_LOGIN_EVENT"'
+    #This description was pulled from dbt.
+    description: Boolean indicating if a login event occurred
+
+  had_viewed_product_event:
+    sql: '"HAD_VIEWED_PRODUCT_EVENT"'
+    #This description was pulled from dbt.
+    description: Boolean indicating if a product view event occurred
+
+  had_add_to_cart_event:
+    sql: '"HAD_ADD_TO_CART_EVENT"'
+    #This description was pulled from dbt.
+    description: Boolean indicating if an add-to-cart event occurred
+
+  had_purchase_event:
+    sql: '"HAD_PURCHASE_EVENT"'
+    #This description was pulled from dbt.
+    description: Boolean indicating if a purchase event occurred
+
+measures:
+  count:
+    aggregate_type: count

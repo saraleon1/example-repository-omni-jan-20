@@ -1,0 +1,3 @@
+included_schemas: [ ECOMM, DEMO ]
+
+ignored_views: [ product_images_staging ]

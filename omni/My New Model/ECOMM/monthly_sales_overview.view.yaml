@@ -1,0 +1,26 @@
+# Reference this view as ecomm__monthly_sales_overview
+#This description was pulled from dbt.
+description: Fact table providing a monthly overview of sales
+
+schema: ECOMM
+table_name: MONTHLY_SALES_OVERVIEW
+
+dimensions:
+  month:
+    sql: '"MONTH"'
+    #This description was pulled from dbt.
+    description: Month for which the sales data is aggregated
+
+  total_sale_price:
+    sql: '"TOTAL_SALE_PRICE"'
+    #This description was pulled from dbt.
+    description: Total sales for the month
+
+  mom_change:
+    sql: '"MOM_CHANGE"'
+    #This description was pulled from dbt.
+    description: Month-over-month change in sales
+
+measures:
+  count:
+    aggregate_type: count

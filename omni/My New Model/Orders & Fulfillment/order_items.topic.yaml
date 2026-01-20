@@ -1,0 +1,16 @@
+base_view: ecomm__order_items
+label: Order Transactions
+group_label: Orders & Fulfillment
+description: Detail on historical customer purchases
+
+default_filters:
+  ecomm__order_items.status:
+    not: [ Returned, Cancelled ]
+
+joins:
+  user_order_facts: {}
+  ecomm__users: {}
+  ecomm__inventory_items:
+    ecomm__products:
+      ecomm__distribution_centers: {}
+      demo__product_images: {}

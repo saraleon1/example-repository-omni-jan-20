@@ -1,0 +1,33 @@
+# Reference this view as ecomm__order_items_agg
+#This description was pulled from dbt.
+description: Fact table containing aggregated information about order items
+
+schema: ECOMM
+table_name: ORDER_ITEMS_AGG
+
+dimensions:
+  order_id:
+    sql: '"ORDER_ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Identifier for the order
+
+  user_id:
+    sql: '"USER_ID"'
+    format: ID
+    #This description was pulled from dbt.
+    description: Identifier of the user who placed the order
+
+  total_sale_price:
+    sql: '"TOTAL_SALE_PRICE"'
+    #This description was pulled from dbt.
+    description: Total sale price for the order
+
+  count:
+    sql: '"COUNT"'
+    #This description was pulled from dbt.
+    description: Number of items in the order
+
+measures:
+  count_aggregate:
+    aggregate_type: count

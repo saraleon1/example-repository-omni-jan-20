@@ -1,0 +1,10 @@
+base_view: ecomm__inventory_items
+label: Inventory Management
+group_label: Orders & Fulfillment
+
+joins:
+  ecomm__products:
+    ecomm__distribution_centers: {}
+  ecomm__order_items:
+    user_order_facts: {}
+    ecomm__users: {}
