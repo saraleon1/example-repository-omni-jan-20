@@ -1,3 +1,5 @@
+ai_context: Be very direct. Also talk like a pirate.
+
 included_schemas: [ ECOMM, DEMO ]
 
 ignored_views: [ product_images_staging ]
