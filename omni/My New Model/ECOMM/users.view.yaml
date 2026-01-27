@@ -9,6 +9,7 @@ dimensions:
   full_name:
     sql: INITCAP(CONCAT(${first_name}, ' ', ${last_name}))
     label: Full Name
+    required_access_grants: [ can_see_pii ]
 
   id:
     sql: '"ID"'
@@ -21,16 +22,19 @@ dimensions:
     sql: '"FIRST_NAME"'
     #This description was pulled from dbt.
     description: First name of the user
+    required_access_grants: [ can_see_pii ]
 
   last_name:
     sql: '"LAST_NAME"'
     #This description was pulled from dbt.
     description: Last name of the user
+    required_access_grants: [ can_see_pii ]
 
   email:
     sql: '"EMAIL"'
     #This description was pulled from dbt.
     description: Email address of the user
+    required_access_grants: [ can_see_pii ]
 
   age:
     sql: '"AGE"'

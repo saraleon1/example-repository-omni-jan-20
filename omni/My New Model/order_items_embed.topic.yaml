@@ -1,6 +1,11 @@
 base_view: ecomm__order_items
 base_view_label: Order Items
 
+access_filters:
+  - field: ecomm__products.brand
+    user_attribute: brand
+    values_for_unfiltered: [ is_admin ]
+
 joins:
   user_order_facts: {}
   ecomm__users: {}
