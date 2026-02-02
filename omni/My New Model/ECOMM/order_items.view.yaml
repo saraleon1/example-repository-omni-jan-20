@@ -162,3 +162,9 @@ measures:
   created_at_min_1:
     sql: ${created_at}
     aggregate_type: min
+
+  avg_order_size:
+    sql: CASE WHEN ${ecomm__order_items.count} = 0 THEN NULL ELSE
+      COALESCE(${ecomm__order_items.total_sale_price}, 0) /
+      ${ecomm__order_items.count} END
+    label: avg order size
